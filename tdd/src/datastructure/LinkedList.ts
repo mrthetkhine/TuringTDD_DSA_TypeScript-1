@@ -1,7 +1,8 @@
 export interface Node
 {
     value :  number;
-    next?:Node
+    next?:Node;
+    previous?:Node;
 }
 export class LinkedList {
     first?: Node;
@@ -12,23 +13,26 @@ export class LinkedList {
             value: value,
         }
         if (!this.first) {
-            this.first = node;
-            this.last = node;
+            this.appendFirst(node);
         } else {
 
             (this.last as any).next = node;
             this.last = node;
         }
 
-
     }
+
+    public appendFirst(node: Node) {
+        this.first = node;
+        this.last = node;
+    }
+
     prepend(value: number) {
         let node: Node = {
             value: value,
         }
         if (!this.first) {
-            this.first = node;
-            this.last = node;
+            this.appendFirst(node);
         }
         else
         {
